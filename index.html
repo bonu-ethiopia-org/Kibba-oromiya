@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="South Oromia Zone - Public Administration, Development, Investment and Citizen Services">
+<title>South Oromia Zone | Kibba Oromiyaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#12633d;
+ --dark:#073c2b;
+ --gold:#d6a63b;
+ --cream:#f5f7f4;
+ --text:#24352e;
+ --muted:#69776f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Inter,"Noto Sans Ethiopic",sans-serif;
+ color:var(--text);
+ background:white;
+ line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.demo{
+ background:#fff2cf;
+ color:#72500a;
+ text-align:center;
+ padding:8px;
+ font-size:12px;
+ font-weight:700;
+}
+.topbar{
+ background:#073c2b;
+ color:white;
+ padding:9px 6%;
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+ font-size:12px;
+}
+.header{
+ background:white;
+ padding:14px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ position:sticky;
+ top:0;
+ z-index:20;
+ box-shadow:0 3px 15px #0000000c;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:62px;height:62px;object-fit:contain}
+.brand h2{font-size:17px;color:var(--dark)}
+.brand small{display:block;color:var(--muted);font-size:11px}
+nav{display:flex;align-items:center;gap:19px}
+nav a{font-size:12px;font-weight:700}
+nav a:hover{color:var(--green)}
+.lang{
+ border:1px solid #ddd;
+ padding:9px;
+ border-radius:7px;
+ background:white;
+}
+.menu{display:none;font-size:25px;cursor:pointer}
+.hero{
+ min-height:570px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ background:
+ linear-gradient(90deg,rgba(3,36,25,.91),rgba(3,36,25,.57),rgba(3,36,25,.08)),
+ url("https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=2000&q=85") center/cover;
+ color:white;
+}
+.hero-content{padding:80px 8%;max-width:800px}
+.eyebrow{
+ color:#f0ca72;
+ font-size:13px;
+ letter-spacing:2px;
+ font-weight:800;
+}
+.hero h1{
+ font-size:clamp(36px,6vw,65px);
+ line-height:1.14;
+ margin:18px 0;
+}
+.hero p{font-size:17px;max-width:600px;color:#e5eee8}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+ display:inline-block;
+ padding:13px 23px;
+ border-radius:5px;
+ font-weight:700;
+ font-size:13px;
+ background:var(--gold);
+ color:#173b29;
+}
+.btn.outline{border:1px solid white;color:white;background:transparent}
+.container{width:88%;max-width:1200px;margin:auto}
+section{padding:75px 0}
+.section-head{text-align:center;margin-bottom:35px}
+.section-head span{color:var(--green);font-size:12px;font-weight:800;letter-spacing:2px}
+.section-head h2{font-size:30px;color:var(--dark);margin:8px 0}
+.section-head p{color:var(--muted);font-size:14px}
+.stats{
+ background:var(--dark);
+ color:white;
+ padding:30px 5%;
+}
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:20px;
+ text-align:center;
+}
+.stats strong{font-size:25px;color:#f1c76b;display:block}
+.stats small{font-size:12px;color:#e0e8e2}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+.card{
+ border:1px solid #e7ece8;
+ border-radius:9px;
+ overflow:hidden;
+ background:white;
+ box-shadow:0 5px 20px #00000008;
+}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-body{padding:22px}
+.card h3{font-size:18px;color:var(--dark);margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+.read{display:inline-block;margin-top:14px;color:var(--green);font-size:12px;font-weight:800}
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+.about-grid img{width:100%;height:370px;object-fit:cover;border-radius:10px}
+.about-grid h2{font-size:32px;color:var(--dark);margin:10px 0}
+.about-grid p{color:var(--muted);font-size:14px;margin-bottom:13px}
+.leader-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:25px;
+}
+.leader{
+ background:white;
+ border:1px solid #e5eae6;
+ border-radius:10px;
+ overflow:hidden;
+}
+.leader img{width:100%;height:300px;object-fit:cover;object-position:top}
+.leader-body{padding:23px}
+.leader h3{color:var(--dark);font-size:21px}
+.leader .position{color:var(--green);font-size:12px;font-weight:800}
+.leader p{font-size:13px;color:var(--muted);margin-top:13px}
+.note{font-size:11px;color:#98712b;margin-top:12px}
+.message{
+ background:var(--cream);
+ padding:15px;
+ border-left:3px solid var(--gold);
+ margin-top:16px;
+ font-size:13px;
+}
+.news-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.news{
+ border:1px solid #e8ece8;
+ border-radius:8px;
+ padding:23px;
+}
+.news span{font-size:11px;color:var(--green);font-weight:800}
+.news h3{font-size:17px;margin:10px 0;color:var(--dark)}
+.news p{font-size:13px;color:var(--muted)}
+.office-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.office{
+ background:#f4f7f4;
+ padding:23px;
+ border-radius:8px;
+ border-bottom:3px solid var(--green);
+}
+.office h3{font-size:15px;color:var(--dark)}
+.office p{font-size:12px;color:var(--muted);margin-top:8px}
+.search{
+ width:100%;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:6px;
+ margin-bottom:20px;
+ font-size:14px;
+}
+.contact{
+ background:var(--dark);
+ color:white;
+}
+.contact-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+}
+.contact h2{font-size:29px;margin-bottom:15px}
+.contact p{font-size:14px;color:#d1dfd6;margin:10px 0}
+.contact-box{
+ background:#ffffff10;
+ border:1px solid #ffffff20;
+ padding:25px;
+ border-radius:8px;
+}
+footer{
+ background:#03291d;
+ color:#d3e0d8;
+ text-align:center;
+ padding:28px;
+ font-size:12px;
+}
+footer a{color:#f2ca70}
+@media(max-width:900px){
+ nav{
+ display:none;
+ position:absolute;
+ top:90px;left:0;right:0;
+ background:white;
+ padding:25px;
+ flex-direction:column;
+ align-items:flex-start;
+ box-shadow:0 8px 15px #0002;
+ }
+ nav.show{display:flex}
+ .menu{display:block}
+ .cards,.news-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .brand h2{font-size:13px}
+ .brand img{width:48px;height:48px}
+ .topbar{font-size:10px}
+ .hero{min-height:500px}
+ .hero-content{padding:55px 7%}
+ .hero h1{font-size:39px}
+ .stats-grid{grid-template-columns:1fr 1fr}
+ .cards,.news-grid,.office-grid,.leader-grid,
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ section{padding:55px 0}
+ .about-grid img{height:250px}
+ .container{width:91%}
+}
+</style>
+</head>
+
+<body>
+
+<div class="demo">
+ DEMO WEBSITE – PREPARED FOR REVIEW. NOT YET AN OFFICIAL GOVERNMENT WEBSITE.
+</div>
+
+<div class="topbar">
+ <span>South Oromia Zone | Yabello, Ethiopia</span>
+ <span>Public Service • Development • Peace</span>
+</div>
+
+<header class="header">
+ <a href="#" class="brand">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seal_of_Oromia_Region.svg" alt="Oromia emblem">
+  <div>
+   <h2 data-om="Bulchiinsa Godina Kibba Oromiyaa"
+       data-en="South Oromia Zone Administration"
+       data-am="የደቡብ ኦሮሚያ ዞን አስተዳደር">
+    Bulchiinsa Godina Kibba Oromiyaa
+   </h2>
+   <small>Oromia National Regional State</small>
+  </div>
+ </a>
+ <div class="menu" onclick="document.querySelector('nav').classList.toggle('show')">☰</div>
+ <nav>
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#leadership">LEADERSHIP</a>
+  <a href="#sectors">SECTORS</a>
+  <a href="#news">NEWS</a>
+  <a href="#offices">OFFICES</a>
+  <a href="#contact">CONTACT</a>
+  <select class="lang" onchange="changeLang(this.value)">
+   <option value="om">Afaan Oromoo</option>
+   <option value="en">English</option>
+   <option value="am">አማርኛ</option>
+  </select>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <span class="eyebrow">OROMIA NATIONAL REGIONAL STATE</span>
+  <h1 data-om="Baga Gara Kibba Oromiyaa Dhuftan"
+      data-en="Welcome to South Oromia"
+      data-am="ወደ ደቡብ ኦሮሚያ እንኳን በደህና መጡ">
+   Baga Gara Kibba Oromiyaa Dhuftan
+  </h1>
+  <p data-om="Bulchiinsa gaarii, misooma waaraa, nageenya, carraa hojii fi tajaajila uummataa saffisaa ijaaruu."
+     data-en="Building good governance, sustainable development, peace, employment opportunities and accessible public services."
+     data-am="መልካም አስተዳደር፣ ዘላቂ ልማት፣ ሰላምና ተደራሽ የህዝብ አገልግሎት።">
+   Bulchiinsa gaarii, misooma waaraa, nageenya, carraa hojii fi tajaajila uummataa saffisaa ijaaruu.
+  </p>
+  <div class="actions">
+   <a class="btn" href="#about">Discover South Oromia</a>
+   <a class="btn outline" href="#offices">Public Services</a>
+  </div>
+ </div>
+</section>
+
+<div class="stats">
+ <div class="stats-grid">
+  <div><strong>7</strong><small>Administrative areas listed in the new structure</small></div>
+  <div><strong>Yabello</strong><small>Zone headquarters</small></div>
+  <div><strong>3</strong><small>Website languages</small></div>
+  <div><strong>∞</strong><small>Opportunities for development</small></div>
+ </div>
+</div>
+
+<section id="about">
+ <div class="container about-grid">
+  <div>
+   <span class="eyebrow">ABOUT THE ZONE</span>
+   <h2>South Oromia Zone</h2>
+   <p>
+    Godinni Kibba Oromiyaa caasaa bulchiinsaa haaraa Oromiyaa keessatti
+    ijaarame keessaa isa tokko. Teessoon bulchiinsaa Yaaballoo dha.
+   </p>
+   <p>
+    Godinni kun naannolee Booranaa, Booranaa Bahaa, Gujii,
+    Gujii Lixaa, akkasumas bulchiinsa magaalotaa Bulee Horaa,
+    Mooyyalee fi Shaakkisoo of keessatti qabata.
+   </p>
+   <p>
+    Kaayyoon keenya tajaajila uummataa fooyyessuu, misooma
+    qonnaa, invastimantii, turizimii, barnootaa fi fayyaa
+    guddisuu irratti xiyyeeffata.
+   </p>
+   <a href="#sectors" class="btn">Explore Development Sectors</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=85"
+       alt="African landscape">
+ </div>
+</section>
+
+<section id="leadership" style="background:#f5f7f4">
+ <div class="container">
+  <div class="section-head">
+   <span>GOVERNMENT LEADERSHIP</span>
+   <h2>Ergaa Hoggansa Mootummaa</h2>
+   <p>Leadership and public service</p>
+  </div>
+
+  <div class="leader-grid">
+   <article class="leader">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seal_of_Oromia_Region.svg"
+         alt="Oromia regional government emblem">
+    <div class="leader-body">
+     <div class="position">PRESIDENT OF OROMIA REGION</div>
+     <h3>Obbo Shimallis Abdiisaa</h3>
+     <p>
+      Pirezidaantii Mootummaa Naannoo Oromiyaa.
+      Hoggansi naannoo misooma waaraa, bulchiinsa gaarii,
+      nageenya fi tajaajila uummataa irratti xiyyeeffata.
+     </p>
+     <div class="message">
+      <b>Qabiyyee ergaa qophaa'aa:</b><br>
+      Uummata Oromiyaa hundaaf, tokkummaa, nageenya,
+      hojii misoomaa fi tajaajila mootummaa qulqullina qabu
+      cimsuun hojii keenya ijoodha.
+     </div>
+     <div class="note">Ergaa fakkeenyaaf qophaa'e; dubbii kallattiin pirezidaantichaan kenname miti.</div>
+    </div>
+   </article>
+
+   <article class="leader">
+    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85"
+         alt="Illustrative portrait placeholder">
+    <div class="leader-body">
+     <div class="position">CHIEF ADMINISTRATOR – SOUTH OROMIA</div>
+     <h3>Obbo Ahmad Haajii</h3>
+     <p>
+      Hogganaa Bulchiinsa Godina Kibba Oromiyaa.
+      Teessoon hojii bulchiinsaa Yaaballoo dha.
+     </p>
+     <div class="message">
+      <b>Ergaa bulchaa – barruu qophii:</b><br>
+      Uummata Godina Kibba Oromiyaa hundaaf,
+      waliin hojjechuun nageenya, misooma, tajaajila uummataa
+      fi carraa hojii guddisuun barbaachisaa dha.
+      Yaadni uummataa bu'uura hojii bulchiinsaati.
+     </div>
+     <div class="note">Suuraan kun suuraa nama dhugaa bulchaa miti. Suuraa ofiisaa mirkanaa'e bakka buusuun barbaachisa.</div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="sectors">
+ <div class="container">
+  <div class="section-head">
+   <span>PUBLIC DEVELOPMENT</span>
+   <h2>Waajjiraalee fi Dameewwan Misoomaa</h2>
+   <p>Development priorities and public services</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Agriculture">
+    <div class="card-body"><h3>Qonnaa fi Qabeenya Uumamaa</h3><p>Misooma qonnaa, horsiisa beeyladaa, bishaanii fi eegumsa qabeenya uumamaa.</p></div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="Education">
+    <div class="card-body"><h3>Barnoota</h3><p>Barnoota qulqullina qabu, carraa barnootaa fi leenjii ogummaa.</p></div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare">
+    <div class="card-body"><h3>Fayyaa</h3><p>Tajaajila fayyaa, fayyaa maatii fi eegumsa fayyaa uummataa.</p></div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Investment">
+    <div class="card-body"><h3>Invastimantii</h3><p>Carraa invastimantii, daldalaa fi misooma dinagdee.</p></div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="Public administration">
+    <div class="card-body"><h3>Bulchiinsa Gaarii</h3><p>Iftoomina, itti gaafatamummaa fi tajaajila uummataa.</p></div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Nature">
+    <div class="card-body"><h3>Turizimii fi Aadaa</h3><p>Aadaa Gujii fi Booranaa, iddoowwan uumamaa fi hambaa seenaa.</p></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section style="background:#f5f7f4">
+ <div class="container">
+  <div class="section-head">
+   <span>ADMINISTRATIVE STRUCTURE</span>
+   <h2>Caasaalee Bulchiinsaa</h2>
+   <p>South Oromia administrative areas</p>
+  </div>
+  <div class="cards">
+   <div class="card"><div class="card-body"><h3>Booranaa</h3><p>Yaa'ii fi bulchiinsa Booranaa</p></div></div>
+   <div class="card"><div class="card-body"><h3>Booranaa Bahaa</h3><p>Bulchiinsa Booranaa Bahaa</p></div></div>
+   <div class="card"><div class="card-body"><h3>Gujii</h3><p>Bulchiinsa Godina Gujii</p></div></div>
+   <div class="card"><div class="card-body"><h3>Gujii Lixaa</h3><p>Bulchiinsa Gujii Lixaa</p></div></div>
+   <div class="card"><div class="card-body"><h3>Bulee Horaa</h3><p>Bulchiinsa Magaalaa</p></div></div>
+   <div class="card"><div class="card-body"><h3>Mooyyalee</h3><p>Bulchiinsa Magaalaa</p></div></div>
+   <div class="card"><div class="card-body"><h3>Shaakkisoo</h3><p>Bulchiinsa Magaalaa</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="news">
+ <div class="container">
+  <div class="section-head">
+   <span>PUBLIC INFORMATION</span>
+   <h2>Oduu fi Beeksisa</h2>
+   <p>News, announcements and public information</p>
+  </div>
+  <div class="news-grid">
+   <article class="news">
+    <span>DEVELOPMENT</span>
+    <h3>Misooma Qonnaa</h3>
+    <p>Beeksisota fi odeeffannoo misooma qonnaa uummataaf dhiyaatan.</p>
+   </article>
+   <article class="news">
+    <span>PUBLIC SERVICE</span>
+    <h3>Tajaajila Uummataa</h3>
+    <p>Odeeffannoo tajaajila mootummaa fi fooyya'iinsa bulchiinsaa.</p>
+   </article>
+   <article class="news">
+    <span>INVESTMENT</span>
+    <h3>Carraa Invastimantii</h3>
+    <p>Odeeffannoo carraa invastimantii fi misooma daldalaa.</p>
+   </article>
+  </div>
+  <p class="note">Kutaan oduu kun fakkeenya qophii dha; oduu mootummaa dhugaa hin of keessaa qabu hanga odeeffannoon mirkanaa'e galfamutti.</p>
+ </div>
+</section>
+
+<section id="offices" style="background:#f5f7f4">
+ <div class="container">
+  <div class="section-head">
+   <span>GOVERNMENT DIRECTORY</span>
+   <h2>Waajjiraalee Mootummaa</h2>
+   <p>Search for public service offices</p>
+  </div>
+  <input class="search" id="officeSearch" placeholder="Waajjira barbaadi / Search office..." oninput="searchOffices()">
+  <div class="office-grid" id="officeList">
+   <div class="office"><h3>Waajjira Bulchiinsa Godinaa</h3><p>Office of the Zone Administration</p></div>
+   <div class="office"><h3>Waajjira Barnootaa</h3><p>Education Office</p></div>
+   <div class="office"><h3>Waajjira Fayyaa</h3><p>Health Office</p></div>
+   <div class="office"><h3>Waajjira Qonnaa</h3><p>Agriculture Office</p></div>
+   <div class="office"><h3>Waajjira Maallaqaa</h3><p>Finance Office</p></div>
+   <div class="office"><h3>Waajjira Haqaa</h3><p>Justice Office</p></div>
+   <div class="office"><h3>Waajjira Bishaanii</h3><p>Water Office</p></div>
+   <div class="office"><h3>Waajjira Daldalaa</h3><p>Trade and Investment Office</p></div>
+   <div class="office"><h3>Waajjira Hojii fi Ogummaa</h3><p>Labour and Skills Office</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="container contact-grid">
+  <div>
+   <span class="eyebrow">CONTACT AND PUBLIC SERVICE</span>
+   <h2>Uummataaf Banaadha</h2>
+   <p>Yaada, gaaffii fi komii uummataa fudhachuuf kutaan quunnamtii ni qophaa'a.</p>
+   <p><b>Teessoo:</b> Yaaballoo, Oromiyaa, Itoophiyaa</p>
+   <p><b>Email:</b> Teessoon email mootummaa mirkanaa'e asitti galfama.</p>
+   <p><b>Bilbila:</b> Lakkoofsi mootummaa mirkanaa'e asitti galfama.</p>
+  </div>
+  <div class="contact-box">
+   <h3>Public Feedback</h3>
+   <p>Formiin kun amma fakkeenya agarsiisaa dha; database ykn email waliin hin walqabanne.</p>
+   <form onsubmit="event.preventDefault();alert('This demonstration form is not connected to a government office yet.');">
+    <input required placeholder="Maqaa kee" style="width:100%;padding:13px;margin:10px 0;border:0;border-radius:5px">
+    <input required type="email" placeholder="Email" style="width:100%;padding:13px;margin:10px 0;border:0;border-radius:5px">
+    <textarea required placeholder="Ergaa kee" style="width:100%;height:110px;padding:13px;margin:10px 0;border:0;border-radius:5px"></textarea>
+    <button class="btn" type="submit" style="border:0;cursor:pointer">Send Message</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <p>South Oromia Zone Administration – Website Demonstration</p>
+ <p>Yabello | Oromia | Ethiopia</p>
+ <p>Oromia emblem: Wikimedia Commons, Seal of Oromia Region.</p>
+ <p>© 2026 | Prepared for review and official verification.</p>
+</footer>
+
+<script>
+function searchOffices(){
+ const q=document.getElementById('officeSearch').value.toLowerCase();
+ document.querySelectorAll('.office').forEach(el=>{
+  el.style.display=el.innerText.toLowerCase().includes(q)?'block':'none';
+ });
+}
+
+function changeLang(lang){
+ document.querySelectorAll('[data-'+lang+']').forEach(el=>{
+  el.textContent=el.getAttribute('data-'+lang);
+ });
+ document.documentElement.lang=lang;
+}
+</script>
+
+</body>
+</html>
